@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一牛视频_高清短视频分享平台_在线视频播放</title>
+<meta name="description" content="一牛视频是专注高清短视频与精选长片的在线视频分享平台，提供热门短剧、生活纪实、创意短片与原创内容，一牛视频支持多端流畅播放与创作者投稿。">
+<meta name="keywords" content="一牛视频,高清短视频,在线视频播放,视频分享平台,短剧,原创视频">
+<meta property="og:title" content="一牛视频_高清短视频分享平台_在线视频播放">
+<meta property="og:description" content="一牛视频，专注高清短视频、短剧与原创内容，多端流畅播放，创作者友好的一站式视频分享平台。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f4bd8;
+  --brand-dark:#12307f;
+  --brand-soft:#e6ecff;
+  --accent:#ff8a3d;
+  --ink:#161b2e;
+  --ink-2:#414a63;
+  --line:#dde3f2;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(22,27,46,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+.container{width:min(1180px,92vw);margin:0 auto;}
+
+/* 顶部 */
+header.site-head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap;}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.45rem;white-space:nowrap;
+}
+.logo .dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);display:inline-block;}
+nav.main-nav{margin-left:auto;}
+nav.main-nav ul{list-style:none;display:flex;gap:1.1rem;margin:0;padding:0;flex-wrap:wrap;}
+nav.main-nav a{
+  color:var(--ink-2);font-weight:600;font-size:.95rem;padding:.35rem .1rem;border-bottom:2px solid transparent;
+}
+nav.main-nav a:hover,nav.main-nav a:focus{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none;}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand-dark);font-weight:700;border-radius:10px;padding:.45rem .8rem;cursor:pointer;
+}
+.search-box{display:flex;gap:.4rem;align-items:center;margin-left:auto;}
+.search-box input{
+  border:1px solid var(--line);border-radius:10px;padding:.45rem .8rem;font-size:.92rem;width:11rem;
+  background:#fff;color:var(--ink);font-family:inherit;
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft);}
+.search-box button{
+  border:none;background:var(--brand);color:#fff;border-radius:10px;padding:.5rem .9rem;
+  font-weight:700;cursor:pointer;font-size:.9rem;
+}
+.search-box button:hover{background:var(--brand-dark);}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,#16236b 0%,var(--brand) 55%,#3d6cff 100%);
+  color:#fff;padding:3.4rem 0 3rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-10vw;width:38vw;height:38vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;position:relative;z-index:1;}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.6rem);margin:0 0 .8rem;line-height:1.35;letter-spacing:.5px;}
+.hero p{font-size:1.03rem;color:#dfe6ff;margin:0 0 1.4rem;max-width:38rem;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-block;padding:.7rem 1.4rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#22150a;box-shadow:0 8px 22px rgba(255,138,61,.35);}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45);}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none;}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap;}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#fff;}
+.hero-stats div span{font-size:.85rem;color:#c7d2ff;}
+.hero-visual{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:20px;padding:.9rem;box-shadow:0 18px 40px rgba(0,0,0,.22);
+}
+.hero-visual img{border-radius:14px;width:100%;}
+.hero-caption{font-size:.82rem;color:#d3dcff;margin:.6rem .2rem .2rem;}
+
+/* 通用 section */
+section{padding:3rem 0;}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.sec-head{margin-bottom:1.6rem;max-width:52rem;}
+.sec-head h2{
+  font-size:clamp(1.3rem,2.4vw,1.75rem);margin:0 0 .5rem;position:relative;padding-left:.9rem;
+}
+.sec-head h2::before{
+  content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:.32rem;border-radius:4px;background:var(--accent);
+}
+.sec-head p{color:var(--ink-2);margin:0;font-size:.98rem;}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 14px 34px rgba(31,75,216,.16);border-color:#c3d0f7;}
+.card .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e9eefb;}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease;}
+.card:hover .thumb img{transform:scale(1.05);}
+.badge{
+  position:absolute;left:.6rem;top:.6rem;background:rgba(18,48,127,.85);color:#fff;
+  font-size:.72rem;font-weight:700;padding:.18rem .55rem;border-radius:999px;letter-spacing:.3px;
+}
+.card-body{padding:.95rem 1rem 1.05rem;display:flex;flex-direction:column;gap:.45rem;flex:1;}
+.card-body h3{font-size:1.02rem;margin:0;line-height:1.5;}
+.card-body p{margin:0;color:var(--ink-2);font-size:.9rem;flex:1;}
+.card-meta{display:flex;align-items:center;gap:.7rem;font-size:.82rem;color:#6b7590;margin-top:.2rem;}
+.card-actions{display:flex;gap:.5rem;margin-top:.55rem;flex-wrap:wrap;}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  font-size:.8rem;padding:.3rem .7rem;cursor:pointer;font-family:inherit;transition:all .18s ease;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand);}
+.mini-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.mini-btn.liked{background:var(--accent);border-color:var(--accent);color:#22150a;}
+
+/* 筛选标签 */
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.3rem;}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem 1rem;
+  font-size:.88rem;font-weight:600;color:var(--ink-2);cursor:pointer;font-family:inherit;
+  transition:all .18s ease;
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand);}
+.tag-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+/* 特色文案块 */
+.feature-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  box-shadow:var(--shadow);
+}
+.feature .num{
+  font-size:.78rem;font-weight:800;color:var(--brand);letter-spacing:1px;
+}
+.feature h3{margin:.35rem 0 .5rem;font-size:1.05rem;}
+.feature p{margin:0;color:var(--ink-2);font-size:.92rem;}
+
+/* 时间线 */
+.timeline{list-style:none;margin:0;padding:0 0 0 1.1rem;border-left:2px solid var(--brand-soft);}
+.timeline li{position:relative;padding:0 0 1.4rem 1.1rem;}
+.timeline li::before{
+  content:"";position:absolute;left:-1.55rem;top:.45rem;width:.8rem;height:.8rem;border-radius:50%;
+  background:var(--brand);border:3px solid #fff;box-shadow:0 0 0 2px var(--brand-soft);
+}
+.timeline h3{margin:0 0 .25rem;font-size:1rem;}
+.timeline span.date{display:block;font-size:.8rem;color:#6b7590;margin-bottom:.2rem;}
+.timeline p{margin:0;color:var(--ink-2);font-size:.92rem;}
+
+/* 评论 & FAQ */
+.comment-list{display:grid;gap:.9rem;}
+.comment{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;
+}
+.comment-top{display:flex;align-items:center;gap:.6rem;margin-bottom:.35rem;}
+.avatar{
+  width:2.1rem;height:2.1rem;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;
+}
+.comment-top strong{font-size:.92rem;}
+.comment-top time{margin-left:auto;font-size:.78rem;color:#77809a;}
+.comment p{margin:0;color:var(--ink-2);font-size:.93rem;}
+
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.75rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:none;padding:1rem 1.1rem;font-size:.98rem;font-weight:700;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-family:inherit;
+}
+.faq-q:hover{color:var(--brand);}
+.faq-q .arrow{transition:transform .22s ease;color:var(--brand);font-size:.9rem;}
+.faq-item.open .faq-q .arrow{transform:rotate(90deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.1rem;color:var(--ink-2);font-size:.93rem;}
+.faq-item.open .faq-a{max-height:22rem;padding-bottom:1.05rem;}
+
+/* 订阅 / 投稿 CTA */
+.cta{
+  background:linear-gradient(135deg,#12307f,#1f4bd8);color:#fff;border-radius:20px;padding:2.2rem;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:1.8rem;align-items:center;
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.25rem,2.4vw,1.7rem);}
+.cta p{margin:0 0 1.1rem;color:#d6dfff;font-size:.95rem;}
+.cta form{display:flex;gap:.6rem;flex-wrap:wrap;}
+.cta input[type=email]{
+  flex:1;min-width:12rem;border:none;border-radius:10px;padding:.7rem .9rem;font-size:.94rem;font-family:inherit;
+}
+.cta-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.92rem;color:#e5ebff;}
+.cta-list li::before{content:"✓";color:var(--accent);font-weight:800;margin-right:.5rem;}
+
+/* 页脚 */
+footer.site-foot{background:#101a3d;color:#c8d2ee;padding:2.6rem 0 1.6rem;font-size:.9rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem;}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;}
+footer a{color:#c8d2ee;}
+footer a:hover{color:#fff;}
+.foot-bottom{
+  margin-top:2rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.14);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#8f9bc0;font-size:.82rem;
+}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,1.2rem);opacity:0;
+  background:#101a3d;color:#fff;padding:.65rem 1.2rem;border-radius:999px;font-size:.88rem;
+  pointer-events:none;transition:all .25s ease;z-index:99;box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,26,61,.6);display:none;align-items:center;justify-content:center;
+  z-index:100;padding:1rem;
+}
+.modal-mask.show{display:flex;}
+.modal{
+  background:#fff;border-radius:18px;padding:1.6rem;width:min(520px,94vw);box-shadow:0 24px 60px rgba(0,0,0,.3);
+}
+.modal h3{margin:0 0 .6rem;}
+.modal p{color:var(--ink-2);font-size:.93rem;}
+.modal-close{
+  margin-left:auto;display:block;background:var(--brand-soft);border:none;color:var(--brand-dark);
+  border-radius:10px;padding:.4rem .8rem;font-weight:700;cursor:pointer;font-family:inherit;
+}
+.modal-actions{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap;}
+
+/* 回到顶部 */
+#backTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;background:var(--brand);color:#fff;border:none;border-radius:50%;
+  width:2.9rem;height:2.9rem;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 20px rgba(31,75,216,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .2s ease;z-index:60;
+}
+#backTop.show{opacity:1;pointer-events:auto;}
+#backTop:hover{transform:translateY(-3px);}
+
+.no-result{display:none;padding:1.4rem;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .feature-list{grid-template-columns:repeat(2,1fr);}
+  .hero-grid{grid-template-columns:1fr;}
+  .cta{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  nav.main-nav{display:none;width:100%;order:3;margin-left:0;}
+  nav.main-nav.open{display:block;}
+  nav.main-nav ul{flex-direction:column;gap:.2rem;}
+  nav.main-nav a{display:block;padding:.6rem .2rem;border-bottom:1px solid var(--line);}
+  .nav-toggle{display:inline-block;}
+  .search-box{width:100%;order:4;margin-left:0;}
+  .search-box input{width:100%;flex:1;}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+  .feature-list{grid-template-columns:1fr;}
+  section{padding:2.2rem 0;}
+  .hero{padding:2.4rem 0 2.2rem;}
+  .cta{padding:1.5rem;}
+  .foot-grid{grid-template-columns:1fr;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="container head-inner">
+    <div class="logo"><span class="dot"></span>一牛视频</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#hot">热门精选</a></li>
+        <li><a href="#channels">内容频道</a></li>
+        <li><a href="#features">平台亮点</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+    <form class="search-box" id="searchForm" role="search" aria-label="站内搜索">
+      <input type="search" id="searchInput" placeholder="搜索视频、频道或创作者" aria-label="搜索关键词">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <h1>一牛视频：让每一段好内容，都被认真看见</h1>
+        <p>一牛视频是面向中文用户的在线视频分享平台，聚焦高清短视频、优质短剧与原创纪实内容。我们相信流畅的播放体验、清晰的内容分类与友好的创作者生态，同样是视频平台的基本功。在这里，观众用更短的时间找到想看的视频，创作者用更稳的通道把作品送到观众面前。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#hot">浏览热门视频</a>
+          <a class="btn btn-ghost" href="#join">创作者投稿</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12,600+</strong><span>在架精选视频</span></div>
+          <div><strong>1,840</strong><span>活跃创作者</span></div>
+          <div><strong>98.6%</strong><span>播放流畅率</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=70" alt="一牛视频平台的视频摄制与后期制作场景，创作者正在调整画面色彩" loading="eager">
+        <p class="hero-caption">一牛视频内容制作中心 · 创作者正在完成成片的调色与导出</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 热门精选 -->
+  <section id="hot">
+    <div class="container">
+      <div class="sec-head">
+        <h2>本周热门精选</h2>
+        <p>由一牛视频编辑团队与社区热度共同筛选，覆盖短剧、纪实、创意、生活与知识等方向。每一部作品都经过画质与音轨校验，支持点赞、收藏与分享，帮助你快速判断是否值得一看。</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="内容标签筛选">
+        <button class="tag-btn active" data-tag="all">全部</button>
+        <button class="tag-btn" data-tag="短剧">短剧</button>
+        <button class="tag-btn" data-tag="纪实">纪实</button>
+        <button class="tag-btn" data-tag="创意">创意</button>
+        <button class="tag-btn" data-tag="生活">生活</button>
+        <button class="tag-btn" data-tag="知识">知识</button>
+      </div>
+      <div class="grid grid-3" id="videoGrid">
+
+        <article class="card" data-tag="短剧" data-title="十二楼的灯">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=70" alt="一牛视频短剧《十二楼的灯》剧照，夜晚楼道里的暖色灯光" loading="lazy">
+            <span class="badge">短剧</span>
+          </div>
+          <div class="card-body">
+            <h3>《十二楼的灯》：一栋老楼里的十二段人生</h3>
+            <p>每集约八分钟的竖屏短剧，围绕一栋旧居民楼展开。一牛视频将其做成完整剧集，字幕、音效与镜头语言都按短剧节奏重新打磨，适合在通勤路上连续追看。</p>
+            <div class="card-meta"><span>短剧频道</span><span>已上线 12 集</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="1286">赞 1286</button>
+              <button class="mini-btn fav-btn">收藏</button>
+              <button class="mini-btn copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="纪实" data-title="海岸线上的凌晨四点">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=70" alt="一牛视频纪实作品《海岸线上的凌晨四点》，清晨海岸线与渔船剪影" loading="lazy">
+            <span class="badge">纪实</span>
+          </div>
+          <div class="card-body">
+            <h3>《海岸线上的凌晨四点》：渔港的一天从潮声开始</h3>
+            <p>摄制组在沿海渔港驻扎二十一天，记录渔船出港、返航与退潮后的修网日常。镜头克制，解说简洁，是一牛视频纪实频道播放时长最长的一类内容。</p>
+            <div class="card-meta"><span>纪实频道</span><span>时长 42 分钟</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="742">赞 742</button>
+              <button class="mini-btn fav-btn">收藏</button>
+              <button class="mini-btn copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="创意" data-title="用一支笔画出整条街">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=70" alt="一牛视频创意短片《用一支笔画出整条街》的绘画创作画面" loading="lazy">
+            <span class="badge">创意</span>
+          </div>
+          <div class="card-body">
+            <h3>《用一支笔画出整条街》：定格动画与手绘的接力</h3>
+            <p>创作者用七百多张手绘稿完成一段两分钟的街头穿梭。一牛视频为其提供分镜辅助与后期调色支持，成片在创意频道获得高完播率。</p>
+            <div class="card-meta"><span>创意频道</span><span>时长 2 分 16 秒</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="958">赞 958</button>
+              <button class="mini-btn fav-btn">收藏</button>
+              <button class="mini-btn copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="生活" data-title="一周便当计划">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=70" alt="一牛视频生活频道《一周便当计划》中的蔬菜便当实拍" loading="lazy">
+            <span class="badge">生活</span>
+          </div>
+          <div class="card-body">
+            <h3>《一周便当计划》：把工作日的午饭变得值得期待</h3>
+            <p>五道常备菜、三次备料、一套清晰的步骤演示。一牛视频生活频道把视频拆成可回看的步骤片段，观众可反复查看火候与调味细节。</p>
+            <div class="card-meta"><span>生活频道</span><span>时长 14 分钟</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="634">赞 634</button>
+              <button class="mini-btn fav-btn">收藏</button>
+              <button class="mini-btn copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="知识" data-title="三分钟看懂视频编码">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=800&q=70" alt="一牛视频知识频道《三分钟看懂视频编码》中展示的多屏剪辑界面" loading="lazy">
+            <span class="badge">知识</span>
+          </div>
+          <div class="card-body">
+            <h3>《三分钟看懂视频编码》：画质与体积的平衡术</h3>
+            <p>用动态图解解释码率、分辨率与帧率之间的关系，帮助普通创作者理解上传参数设置。一牛视频知识频道坚持每集只讲一个概念。</p>
+            <div class="card-meta"><span>知识频道</span><span>时长 3 分 20 秒</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="1105">赞 1105</button>
+              <button class="mini-btn fav-btn">收藏</button>
+              <button class="mini-btn copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="短剧" data-title="回到老厂区的那年夏天">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70" alt="一牛视频短剧《回到老厂区的那年夏天》中的老厂区街景" loading="lazy">
+            <span class="badge">短剧</span>
+          </div>
+          <div class="card-body">
+            <h3>《回到老厂区的那年夏天》：一段关于成长与告别的故事</h3>
+            <p>以厂区家属院为舞台的青春短剧，全片采用自然光与实景拍摄。一牛视频提供剧集编排与观众评论互动区，让追更观众同步讨论剧情走向。</p>
+            <div class="card-meta"><span>短剧频道</span><span>已上线 20 集</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="872">赞 872</button>
+              <button class="mini-btn fav-btn">收藏</button>
+              <button class="mini-btn copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="no-result" id="noResult">没有找到匹配的视频，换一个关键词试试，或点击上方标签筛选。</p>
+    </div>
+  </section>
+
+  <!-- 内容频道 -->
+  <section class="alt" id="channels">
+    <div class="container">
+      <div class="sec-head">
+        <h2>一牛视频的内容频道</h2>
+        <p>平台按题材而非热度简单堆叠，把内容整理成观众更容易进入的入口。每个频道都有独立的策展标准与更新节奏，这是在线视频播放体验中最容易被忽略却最关键的部分。</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=70" alt="短剧频道：影院银幕与观众席的暗调画面" loading="lazy"></div>
+          <div class="card-body">
+            <h3>短剧</h3>
+            <p>八至十五分钟一集的连续叙事，节奏紧凑。一牛视频对短剧的审核重点在台词清晰度与字幕准确率。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=70" alt="纪实频道：薄雾中的山间林地实景照片" loading="lazy"></div>
+          <div class="card-body">
+            <h3>纪实</h3>
+            <p>以真实地点与真实人物为主体，强调同期声与环境音，适合静下来完整观看。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=700&q=70" alt="创意频道：摄影机与镜头特写，体现创意短片拍摄" loading="lazy"></div>
+          <div class="card-body">
+            <h3>创意</h3>
+            <p>实验影像、定格动画与视觉特效短片，鼓励创作者尝试非常规的镜头语言。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=700&q=70" alt="生活频道：居家厨房与餐桌的温暖日常场景" loading="lazy"></div>
+          <div class="card-body">
+            <h3>生活</h3>
+            <p>料理、收纳、通勤与周末计划，把教程拆成可复用的步骤片段，随手可查。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 平台亮点 -->
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <h2>为什么选择一牛视频</h2>
+        <p>从播放器到创作者后台，我们把“看得清、找得到、传得快”拆成可验证的细节。以下六点，是团队在过去一年里反复打磨的部分。</p>
+      </div>
+      <div class="feature-list">
+        <div class="feature">
+          <div class="num">01 / 播放</div>
+          <h3>自适应码率，弱网也稳</h3>
+          <p>一牛视频会依据实时网速自动切换清晰度档位，在地铁、电梯等波动环境中保持连续播放，减少反复缓冲带来的中断感。</p>
+        </div>
+        <div class="feature">
+          <div class="num">02 / 查找</div>
+          <h3>标签与关键词双重索引</h3>
+          <p>除标题外，视频的题材、时长、创作者与画面关键词都进入索引。你在搜索框输入任意组合，都可以得到更贴近意图的结果。</p>
+        </div>
+        <div class="feature">
+          <div class="num">03 / 画质</div>
+          <h3>上传即校验，拒绝糊片</h3>
+          <p>视频入库自动检测分辨率、码率与音轨同步情况，异常文件会即时提示重新导出，避免观众点开后才发现音画错位。</p>
+        </div>
+        <div class="feature">
+          <div class="num">04 / 创作者</div>
+          <h3>透明的数据看板</h3>
+          <p>完播率、平均观看时长、流量来源与收藏转化都可视化呈现，帮助创作者判断下一部作品该改哪一段。</p>
+        </div>
+        <div class="feature">
+          <div class="num">05 / 观看</div>
+          <h3>多端续播与离线缓存</h3>
+          <p>手机端看到一半的内容，回到电脑端可以接着播放。通勤路上也可以先缓存，进入无网络区域后继续观看。</p>
+        </div>
+        <div class="feature">
+          <div class="num">06 / 社区</div>
+          <h3>克制的互动，真实的反馈</h3>
+          <p>评论区保留时间戳引用与逐条回复，点赞与收藏有明确状态反馈，让观众的表达被看见而不被淹没。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态资讯 -->
+  <section class="alt" id="news">
+    <div class="container">
+      <div class="sec-head">
+        <h2>一牛视频动态与观察</h2>
+        <p>平台更新、内容策划与行业观察，定期整理为短文发布，帮助创作者与观众了解一牛视频正在发生什么。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=70" alt="数据分析界面，展示一牛视频创作者后台的播放数据看板" loading="lazy"></div>
+          <div class="card-body">
+            <h3>创作者后台 2.0 上线：新增完播曲线与分段留存</h3>
+            <p>新版看板把一条视频拆成若干时间片段，标出观众流失最集中的位置。创作者可以据此判断是开场钩子不够，还是中段节奏偏慢。一牛视频同时开放了导出功能，方便保存历史对比数据。</p>
+            <div class="card-meta"><span>2026 年 11 月 18 日</span><span>平台更新</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=70" alt="大屏幕上的视频内容趋势图表，用于说明一牛视频年度内容观察" loading="lazy"></div>
+          <div class="card-body">
+            <h3>年度内容观察：竖屏短剧与横屏纪实为何并行增长</h3>
+            <p>从播放数据看，短剧类内容的观看次数增长明显，但单次观看时长较短；纪实类内容次数增长平缓，却拥有更高的收藏率。一牛视频认为两类内容对应不同的观看场景，而不是彼此替代的关系。</p>
+            <div class="card-meta"><span>2026 年 10 月 27 日</span><span>内容观察</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=70" alt="创作者线下交流活动现场，参与者围坐讨论视频创作" loading="lazy"></div>
+          <div class="card-body">
+            <h3>「一牛视频创作营」第三期开放报名</h3>
+            <p>本期主题为“用有限设备拍出稳定画面”，内容涵盖手持防抖、自然光布光与现场收音三个模块。完成全部作业的创作者可获得平台的剪辑资源支持与首页推荐位。</p>
+            <div class="card-meta"><span>2026 年 10 月 9 日</span><span>创作者活动</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=900&q=70" alt="播放器界面与进度条特写，对应一牛视频播放体验升级" loading="lazy"></div>
+          <div class="card-body">
+            <h3>播放器体验升级：字幕样式与倍速记忆</h3>
+            <p>新版播放器支持字幕字号与背景透明度调节，倍速设置会按账号保存，不必每次重新选择。一牛视频也顺手修复了长视频拖动进度条时偶发的音画不同步问题。</p>
+            <div class="card-meta"><span>2026 年 9 月 21 日</span><span>体验优化</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 用户评价 -->
+  <section id="voices">
+    <div class="container">
+      <div class="sec-head">
+        <h2>观众与创作者怎么说</h2>
+        <p>来自一牛视频社区的真实留言节选，涉及播放体验、内容发现与创作者支持三个方向。</p>
+      </div>
+      <div class="comment-list">
+        <div class="comment">
+          <div class="comment-top"><span class="avatar">陈</span><strong>陈先生</strong><time datetime="2026-11-28">2026-11-28</time></div>
+          <p>一牛视频的弱网表现确实不错，地铁里看纪实频道也能保持连续，不会一直转圈。收藏夹还能按频道分组，方便周末集中看。</p>
+        </div>
+        <div class="comment">
+          <div class="comment-top"><span class="avatar">林</span><strong>林编剧</strong><time datetime="2026-11-20">2026-11-20</time></div>
+          <p>作为短剧编剧，我最在意的是观众在哪一集弃剧。后台的分段留存曲线直接告诉我是开场还是反转点出了问题，比看弹幕靠谱得多。</p>
+        </div>
+        <div class="comment">
+          <div class="comment-top"><span class="avatar">苏</span><strong>苏同学</strong><time datetime="2026-11-12">2026-11-12</time></div>
+          <p>知识频道的短片讲得挺清楚，三分钟讲一个概念很适合我这种业余爱好者。看完还能直接复制链接发给同学，省得再找一遍。</p>
+        </div>
+        <div class="comment">
+          <div class="comment-top"><span class="avatar">周</span><strong>周摄影</strong><time datetime="2026-11-05">2026-11-05</time></div>
+          <p>上传校验这个功能很实用。以前导出参数不对，传上去才发现音轨延迟，现在一提交就能看到提示，返工次数少了很多。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <h2>关于一牛视频的常见问题</h2>
+        <p>整理观众和创作者最常提到的疑问，点击问题即可展开查看说明。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一牛视频可以在哪些设备上观看？<span class="arrow">▶</span></button>
+          <div class="faq-a"><p>网页端支持主流桌面浏览器与移动浏览器，播放器会自动适配屏幕尺寸并切换清晰度。手机端在页面内可直接添加为桌面快捷方式，观看记录随账号同步。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">上传视频有哪些格式与时长要求？<span class="arrow">▶</span></button>
+          <div class="faq-a"><p>常见封装格式均可上传，系统在入库时统一转码。建议单条视频不超过四十分钟，竖屏内容建议采用 9:16 画幅，横屏内容建议采用 16:9 画幅，以减少画面黑边。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么我的视频审核没有被通过？<span class="arrow">▶</span></button>
+          <div class="faq-a"><p>常见原因包括画面含第三方水印、字幕与解说内容不符、音轨存在明显杂音或侵权素材。审核结果会附带具体说明，修改后可重新提交，无需重复上传整个文件。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">观看记录和收藏会保留多久？<span class="arrow">▶</span></button>
+          <div class="faq-a"><p>登录状态下的观看记录与收藏长期保留，可随时在个人中心管理。未登录时记录仅保存在本机浏览器中，清除缓存后会被移除。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一牛视频如何保护创作者的原创内容？<span class="arrow">▶</span></button>
+          <div class="faq-a"><p>平台在转码阶段写入内容标识，对搬运与二次上传做比对识别；同时提供侵权反馈入口，创作者提交权属证明后可申请下架处理。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加入我们 -->
+  <section id="join">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>把你的作品交给一牛视频</h2>
+          <p>无论是一部完整的短剧，还是三分钟的知识短片，只要画面认真、表达清楚，就值得一个稳定的播放环境。提交投稿信息，我们会在三个工作日内给出反馈。</p>
+          <form id="joinForm">
+            <input type="email" id="joinEmail" placeholder="填写你的联系邮箱" aria-label="联系邮箱" required>
+            <button class="btn btn-primary" type="submit">提交投稿意向</button>
+          </form>
+        </div>
+        <ul class="cta-list">
+          <li>上传即校验，音画不同步即时提示</li>
+          <li>数据看板可视化完播与留存</li>
+          <li>优质内容进入首页与频道推荐位</li>
+          <li>创作营与线下交流持续开放</li>
+          <li>侵权反馈通道与原创内容标识</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3>一牛视频</h3>
+        <p>一牛视频是专注高清短视频与精选长片的在线视频分享平台，持续为观众提供清晰的分类入口，为创作者提供稳定的发布与数据支持。</p>
+      </div>
+      <div>
+        <h3>内容频道</h3>
+        <ul>
+          <li><a href="#hot">热门精选</a></li>
+          <li><a href="#channels">短剧频道</a></li>
+          <li><a href="#channels">纪实频道</a></li>
+          <li><a href="#channels">创意频道</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于平台</h3>
+        <ul>
+          <li><a href="#features">平台亮点</a></li>
+          <li><a href="#news">动态资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">创作者投稿</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与反馈</h3>
+        <ul>
+          <li><a href="#join">商务合作</a></li>
+          <li><a href="#join">内容举报</a></li>
+          <li><a href="#faq">版权说明</a></li>
+          <li><a href="#top">返回页首</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 一牛视频 · 保留所有权利</span>
+      <span>一牛视频支持多端流畅播放与创作者投稿</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button id="backTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "一牛视频",
+  "url": "https://www.yiniuvideo.example/",
+  "description": "一牛视频是专注高清短视频与精选长片的在线视频分享平台，提供热门短剧、生活纪实、创意短片与原创内容，支持多端流畅播放与创作者投稿。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.yiniuvideo.example/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "一牛视频",
+  "url": "https://www.yiniuvideo.example/",
+  "description": "一牛视频，在线视频分享平台，聚焦高清短视频、短剧与原创纪实内容。"
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '菜单 ✕' : '菜单 ☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单 ☰';
+    }
+  });
+
+  // 筛选 + 搜索
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#videoGrid .card'));
+  var noResult = document.getElementById('noResult');
+  var currentTag = 'all';
+  var searchInput = document.getElementById('searchInput');
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tagOk = currentTag === 'all' || card.dataset.tag === currentTag;
+      var text = (card.dataset.title + ' ' + card.textContent).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var show = tagOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.style.display = visible ? 'none' : 'block';
+  }
+
+  document.querySelectorAll('#filters .tag-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#filters .tag-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentTag = btn.dataset.tag;
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    applyFilter();
+    var kw = searchInput.value.trim();
+    if(kw){
+      var visible = cards.filter(function(c){ return c.style.display !== 'none'; }).length;
+      showToast(visible ? ('已筛选出 ' + visible + ' 条与「' + kw + '」相关的一牛视频内容') : '暂无匹配内容，试试其他关键词');
+      document.getElementById('hot').scrollIntoView({behavior:'smooth'});
+    } else {
+      showToast('请输入关键词后再搜索');
+    }
+  });
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.count, 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        btn.textContent = '赞 ' + base;
+      } else {
+        btn.classList.add('liked');
+        btn.textContent = '已赞 ' + (base + 1);
+      }
+      btn.dataset.count = base;
+    });
+  });
+
+  // 收藏
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('active');
+      btn.textContent = on ? '已收藏' : '收藏';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      showToast(on ? '已加入一牛视频收藏夹' : '已取消收藏');
+    });
+  });
+
+  // 复制链接
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.card');
+      var title = card.dataset.title || '一牛视频内容';
+      var url = location.origin + location.pathname + '#' + encodeURIComponent(title);
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('《' + title + '》的链接已复制');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); showToast('《' + title + '》的链接已复制'); }
+        catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 投稿表单
+  document.getElementById('joinForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('joinEmail');
+    if(!email.value.trim()){
+      showToast('请先填写联系邮箱');
+      return;
+    }
+    showToast('投稿意向已收到，一牛视频将在三个工作日内回复');
+    email.value = '';
+  });
+
+  // 回到顶部
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
